@@ -20,6 +20,7 @@ RUN addgroup --system --gid 1001 nodejs && \
 
 COPY --from=builder --chown=nuxtjs:nodejs /app/.output ./.output
 COPY --from=builder --chown=nuxtjs:nodejs /app/package.json ./
+COPY --from=builder --chown=nuxtjs:nodejs /app/.env* ./
 
 USER nuxtjs
 
