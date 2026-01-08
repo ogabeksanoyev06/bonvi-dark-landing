@@ -1,0 +1,44 @@
+before_script:
+  - docker login $CI_REGISTRY --username $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD
+
+stages:
+  - build_staging
+  - deploy_staging
+
+build_image:
+  stage: build_staging
+  image: registry.uicgroup.tech/devops/docker:dind
+  script:
+    - cp "$ENV" .env
+    - make build-image TAG=$CI_PIPELINE_IID SERVICE_NAME=$CI_PROJECT_NAME PROJECT_NAME=$CI_PROJECT_NAMESPACE REGISTRY=$CI_REGISTRY ENV_TAG=latest
+    - make push-image TAG=$CI_PIPELINE_IID SERVICE_NAME=$CI_PROJECT_NAME PROJECT_NAME=$CI_PROJECT_NAMESPACE REGISTRY=$CI_REGISTRY ENV_TAG=latest
+  only:
+    - devops
+  tags:
+    - bn-backend
+
+deploy_image_swarm:
+  stage: deploy_staging
+  variables:
+    GIT_STRATEGY: none
+    GIT_SUBMODULE_STRATEGY: none
+  script:
+    - PROJECT_NAME_LC=$(echo "$CI_PROJECT_NAME" | tr '[:upper:]' '[:lower:]')
+    - cp "$ENV" .env
+    - export $(grep -v '^#' .env | xargs)
+    - docker service rm dark-uz || true
+    - >
+      docker service create
+      --name dark-uz
+      --with-registry-auth
+      --replicas 1
+      --publish published=33002,target=3000
+      --env VITE_API_BASE_URL="$VITE_API_BASE_URL"
+      --env NUXT_PUBLIC_API_BASE="$NUXT_PUBLIC_API_BASE"
+      --env API_BASE_URL="$API_BASE_URL"
+      $CI_REGISTRY/$CI_PROJECT_NAMESPACE/$PROJECT_NAME_LC:$CI_PIPELINE_IID
+  only:
+    - devops
+  tags:
+    - bn-backend
+
