@@ -61,7 +61,7 @@
 		>
 			<!-- Mobile menu -->
 			<Teleport to="body">
-				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/95 backdrop-blur-sm z-50 block lg:hidden">
+				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/50 backdrop-blur-sm z-50 block lg:hidden">
 					<div class="flex flex-col gap-6 h-full py-8 overflow-y-scroll">
 						<div class="flex items-center justify-between">
 							<NuxtLinkLocale to="/" class="flex-shrink-0">
@@ -76,12 +76,12 @@
 								v-for="item in navigationLinks"
 								:key="item.id"
 								:to="{ path: '/', hash: `#${item.id}` }"
-								class="text-white bg-dark w-full py-3 px-4 rounded-xl text-lg font-semibold hover:text-orange transition-all duration-300"
+								class="text-white bg-black w-full py-3 px-4 rounded-xl text-lg font-semibold hover:text-orange transition-all duration-300"
 							>
 								{{ $t(item.label) }}
 							</NuxtLinkLocale>
 						</nav>
-						<div class="flex flex-col gap-5 mta">
+						<div class="flex flex-col gap-5 mt-auto">
 							<button class="bg-orange px-6 py-3 rounded-full font-semibold text-white shadow-lg active:scale-95 transition-300" @click="isOpen = false">Bog’lanish</button>
 						</div>
 					</div>

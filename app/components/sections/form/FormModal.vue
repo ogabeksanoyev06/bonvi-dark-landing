@@ -105,12 +105,12 @@ const handleSubmit = async () => {
 	}
 	try {
 		const payload = {
-			name: formData.value.name.trim(),
-			email: formData.value.email.trim(),
-			phone: formattedPhone.value
+			full_name: formData.value.name.trim(),
+			phone_number: formattedPhone.value,
+			email: formData.value.email.trim()
 		}
-		console.log('Submitting:', payload)
-
+		console.log(payload)
+		await useApi().$post('contacts/', payload)
 		formData.value = {
 			name: '',
 			email: '',

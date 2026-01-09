@@ -15,7 +15,7 @@
 					</div>
 					<div class="flex gap-1 items-center">
 						<NuxtImg src="/images/phone-icon.svg" alt="location icon" class="size-5 shrink-0" />
-						<p class="text-sm leading-130 flex-1">{{ formatPhoneNumber(branch.phone) || 'Address not available' }}</p>
+						<p class="text-sm leading-130 flex-1">{{ formatPhoneNumber(branch.contact) || 'Address not available' }}</p>
 					</div>
 				</div>
 			</div>
@@ -27,16 +27,14 @@
 </template>
 
 <script setup lang="ts">
-interface Branch {
-	near_to_metro?: boolean
-	length_from_metro?: number
+export interface Branch {
 	id: number
 	name: string
-	address?: string
-	image?: string
-	latitude?: number
-	longitude?: number
-	phone: string
+	address: string
+	longitude: number
+	latitude: number
+	contact: string
+	is_head_office: boolean
 }
 
 interface Props {

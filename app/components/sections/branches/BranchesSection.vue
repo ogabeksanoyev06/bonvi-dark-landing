@@ -1,6 +1,6 @@
 <template>
 	<div class="relative">
-		<Tabs class="container px-4 block md:hidden" v-model="activeTab" :tabs="tabs" @change="handleTabChange" />
+		<Tabs v-model="activeTab" class="container px-4 block md:hidden" :tabs="tabs" @change="handleTabChange" />
 
 		<div v-show="!isMobile || (isMobile && activeTab === 1)" class="max-md:container md:absolute top-16 md:top-16 bottom-0 left-2 right-2 md:left-32 z-[5] pointer-events-none">
 			<div
@@ -21,6 +21,7 @@
 		<div v-show="!isMobile || (isMobile && activeTab === 0)" class="yandex-map-container relative container z-0 overflow-hidden max-md:rounded-[20px] rounded-[48px]">
 			<div ref="mapContainer" class="map-container max-md:rounded-[20px] rounded-[48px]"></div>
 		</div>
+		
 		<BranchModal v-model="branchModal" :branch="selectedBranch" />
 	</div>
 </template>
@@ -45,135 +46,12 @@ const props = withDefaults(defineProps<Props>(), {
 	zoom: 14,
 	width: '100%',
 	height: 'auto',
-	apiKey: '05181cd4-e8a6-43c1-8365-8653993c01c3' // Replace with your actual API key
+	apiKey: '05181cd4-e8a6-43c1-8365-8653993c01c3'
 })
+
 const isMobile = computed(() => useWindowSize().width.value < 768)
 
-const branchesData = ref([
-	{
-		id: 1,
-		name: 'Everest Xalqlar do‘stligi',
-		image: 'https://api.everestlc.uz/media/branches/drujba.png',
-		latitude: 41.313795,
-		longitude: 69.241114,
-		address: 'Toshkent, Shayxontohur, Furqat 33',
-		region: 1,
-		region_name: 'Toshkent',
-		near_to_metro: true,
-		length_from_metro: 500,
-		metro_name: 'Xalqlar do‘stligi',
-		telegram_channel: '@everestdrujba',
-		phone: '+998788888008',
-		secondary_phone: '+998951448070',
-		has_math: true,
-		has_cdi_mock: true,
-		images: [
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_OOgGaGQ.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_o6S6GZp.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_6IBeKxK.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_09i8Syf.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_LjeD35P.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_JVLE7YY.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_XflPpqi.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_6MXqHQX.png'
-			}
-		]
-	},
-	{
-		id: 2,
-		name: 'Everest Xalqlar do‘stligi 2',
-		image: 'https://api.everestlc.uz/media/branches/drujba_-2.jpg',
-		latitude: 41.312756,
-		longitude: 69.236233,
-		address: 'Toshkent, Shayxontohur, Qoratosh 22',
-		region: 1,
-		region_name: 'Toshkent',
-		near_to_metro: true,
-		length_from_metro: 1200,
-		metro_name: 'Xalqlar do‘stligi',
-		telegram_channel: '@everestdrujbatwo',
-		phone: '+998788888008',
-		secondary_phone: '+998951448070',
-		has_math: true,
-		has_cdi_mock: true,
-		images: [
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_8Tw6pT7.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_XEoAB0W.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_g1DQudm.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_sUdqByR.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_uJXqlqL.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image_1cy5v8O.png'
-			},
-			{
-				image: 'https://api.everestlc.uz/media/branch_images/Image.png'
-			}
-		]
-	},
-	{
-		id: 3,
-		name: 'Everest Novza',
-		image: 'https://api.everestlc.uz/media/branches/novza.jpg',
-		latitude: 41.292026,
-		longitude: 69.224454,
-		address: 'Toshkent, Chilonzor, Muqimiy 22A',
-		region: 1,
-		region_name: 'Toshkent',
-		near_to_metro: true,
-		length_from_metro: 10,
-		metro_name: 'Novza',
-		telegram_channel: '@everestnovza',
-		phone: '+998788888008',
-		secondary_phone: '+998951445040',
-		has_math: false,
-		has_cdi_mock: false,
-		images: []
-	},
-	{
-		id: 4,
-		name: 'Everest Alisher Navoiy',
-		image: 'https://api.everestlc.uz/media/branches/navoiy-1.jpg',
-		latitude: 41.321942,
-		longitude: 69.248023,
-		address: 'Toshkent, Shayxontohur, A. Navoiy 30B',
-		region: 1,
-		region_name: 'Toshkent',
-		near_to_metro: true,
-		length_from_metro: 700,
-		metro_name: 'Alisher Navoiy',
-		telegram_channel: '@everestnavoiy',
-		phone: '+998788888008',
-		secondary_phone: '+998951446070',
-		has_math: true,
-		has_cdi_mock: true,
-		images: []
-	}
-])
+const branchesData = ref([])
 
 const tabs = computed(() => [
 	{ label: t('map_view'), value: 'tab1' },
@@ -191,18 +69,19 @@ const showBranchModal = (branch: any) => {
 	selectedBranch.value = branch
 	branchModal.value = true
 }
-// const fetchBranches = async () => {
-// 	try {
-// 		isPending.value = true
-// 		const response = await $axios.get('ielts/Branches/')
-// 		branchesData.value = response.data
-// 		isPending.value = false
-// 	} catch (error) {
-// 		console.error('Error fetching branches:', error)
-// 		branchesData.value = null
-// 		isPending.value = false
-// 	}
-// }
+const fetchBranches = async () => {
+	try {
+		isPending.value = true
+		const response = await useApi().$get('locations/')
+		branchesData.value = response?.results || []
+	} catch (error) {
+		console.error('Error fetching branches:', error)
+		branchesData.value = null
+		isPending.value = false
+	} finally {
+		isPending.value = false
+	}
+}
 
 const mapContainer = ref<HTMLElement>()
 let map: any = null
@@ -417,7 +296,7 @@ const loadYandexMapsAPI = () => {
 }
 
 onMounted(async () => {
-	// await fetchBranches()
+	await fetchBranches()
 	loadYandexMapsAPI()
 })
 
@@ -435,7 +314,6 @@ declare global {
 </script>
 
 <style scoped>
-/* Map Container */
 .yandex-map-container {
 	width: v-bind(width);
 	aspect-ratio: 1440 / 650;

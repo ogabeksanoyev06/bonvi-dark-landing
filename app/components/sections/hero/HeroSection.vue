@@ -14,10 +14,13 @@
 							<span class="font-semibold font-adero-trial">{{ $t('products') }}</span>
 							<NuxtImg src="/images/hero-product-btn-icon.svg" alt="arrow" class="size-6 flex-shrink-0" />
 						</button>
-						<button class="w-full md:w-fit flex items-center justify-center gap-2 bg-black/50 border-2 border-white/20 px-4 py-3 rounded-full transition-300 active:scale-95">
+						<NuxtLinkLocale
+							:to="{ path: '/', hash: '#why' }"
+							class="w-full md:w-fit flex items-center justify-center gap-2 bg-black/50 border-2 border-white/20 px-4 py-3 rounded-full transition-300 active:scale-95"
+						>
 							<span class="font-semibold font-adero-trial">{{ $t('btn_why_us') }}</span>
 							<NuxtImg src="/images/arrow-right.svg" alt="arrow" class="size-6 flex-shrink-0" />
-						</button>
+						</NuxtLinkLocale>
 					</div>
 				</div>
 				<div class="max-w-[300px] md:max-w-[450px] lg:max-w-[600px] w-full aspect-square">
