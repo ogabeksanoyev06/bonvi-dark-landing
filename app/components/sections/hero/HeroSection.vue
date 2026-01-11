@@ -1,6 +1,6 @@
 <template>
-	<div id="hero" class="md:container md:py-10 md:min-h-screen">
-		<div class="bg-black md:rounded-[48px] h-full flex flex-col pb-10 md:pb-10 md:min-h-[calc(100vh-80px)] relative overflow-hidden z-10">
+	<div id="hero" class="md:container md:py-10 md:min-h-[800px]">
+		<div class="bg-black md:rounded-[48px] h-full flex flex-col pb-10 md:pb-10 relative overflow-hidden z-10">
 			<Header />
 			<section class="flex items-center justify-between flex-col-reverse lg:flex-row gap-2">
 				<div class="flex flex-col justify-center items-start px-4 md:pl-16 max-w-[650px]">

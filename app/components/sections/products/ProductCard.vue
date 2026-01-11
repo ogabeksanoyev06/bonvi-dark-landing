@@ -1,12 +1,7 @@
 <template>
 	<div class="flex flex-col items-start gap-4 group">
 		<div class="flex items-center justify-center bg-gray border-2 border-white/10 rounded-[32px] w-full">
-			<NuxtImg
-				:src="item.image"
-				:alt="item.name"
-				placeholder="/images/product.webp"
-				class="max-w-[251px] aspect-[251/300] sm:aspect-[251/334] object-contain transition-300 group-hover:scale-110"
-			/>
+			<NuxtImg :alt="item.name" placeholder="/images/product.webp" class="w-[251px] aspect-[251/334] object-contain transition-300 group-hover:scale-110" />
 		</div>
 		<div class="flex flex-col gap-2">
 			<h3 class="text-lg sm:text-xl font-extrabold leading-130 font-adero-trial">{{ item.name }}</h3>

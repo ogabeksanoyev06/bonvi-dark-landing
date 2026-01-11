@@ -146,7 +146,7 @@ const focusOnBranch = (branch: any) => {
 		})
 
 		if (targetMarker) {
-			targetMarker.options.set('iconImageHref', 'data:image/svg+xml;base64,' + createMarkerSVG('#FE014D'))
+			targetMarker.options.set('iconImageHref', 'data:image/svg+xml;base64,' + createMarkerSVG('#FF541A'))
 			activeMarker = targetMarker
 		}
 
@@ -215,7 +215,7 @@ const initMap = () => {
 							},
 							{
 								iconLayout: 'default#imageWithContent',
-								iconImageHref: 'data:image/svg+xml;base64,' + createMarkerSVG('#0154F8'),
+								iconImageHref: 'data:image/svg+xml;base64,' + createMarkerSVG('#020D17'),
 								iconImageSize: [46, 56],
 								iconImageOffset: [-23, -56],
 								iconContentOffset: [0, 0],
@@ -240,7 +240,7 @@ const initMap = () => {
 							resetAllMarkers()
 
 							// Change clicked marker to red
-							customMarker.options.set('iconImageHref', 'data:image/svg+xml;base64,' + createMarkerSVG('#FE014D'))
+							customMarker.options.set('iconImageHref', 'data:image/svg+xml;base64,' + createMarkerSVG('#FF541A'))
 
 							// Focus on the clicked marker
 							map.setCenter([lat, lng], 16, {
