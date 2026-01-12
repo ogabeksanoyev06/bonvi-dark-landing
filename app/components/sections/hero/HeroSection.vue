@@ -10,10 +10,10 @@
 					</div>
 					<p class="text-sm md:text-xl lg:text-2xl mt-2 mb-8">{{ $t('hero_description') }}</p>
 					<div class="flex w-full flex-col md:flex-row gap-4">
-						<button class="w-full md:w-fit flex items-center justify-center gap-2 bg-orange px-4 py-3 rounded-full shadow-button transition-300 active:scale-95">
+						<NuxtLinkLocale :to="{ path: '/', hash: '#products' }" class="w-full md:w-fit flex items-center justify-center gap-2 bg-orange px-4 py-3 rounded-full shadow-button transition-300 active:scale-95">
 							<span class="font-semibold font-adero-trial">{{ $t('products') }}</span>
 							<NuxtImg src="/images/hero-product-btn-icon.svg" alt="arrow" class="size-6 flex-shrink-0" />
-						</button>
+						</NuxtLinkLocale>
 						<NuxtLinkLocale
 							:to="{ path: '/', hash: '#why' }"
 							class="w-full md:w-fit flex items-center justify-center gap-2 bg-black/50 border-2 border-white/20 px-4 py-3 rounded-full transition-300 active:scale-95"
