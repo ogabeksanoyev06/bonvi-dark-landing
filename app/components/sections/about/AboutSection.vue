@@ -10,7 +10,7 @@
 					</p>
 				</div>
 				<div class="flex flex-col justify-center sm:flex-row gap-4 w-full">
-					<button class="flex items-center justify-center gap-2 bg-white border-2 border-dark rounded-full px-4 py-3 transition-300 active:scale-95">
+					<button class="flex items-center justify-center gap-2 bg-white border-2 border-dark rounded-full px-4 py-3 transition-300 active:scale-95" @click="isOpenModal = true">
 						<span class="text-sm font-semibold leading-140 font-adero-trial text-dark">{{ $t('about_btn_partner') }}</span>
 						<NuxtImg src="/images/about-partner-icon.svg" alt="about partner" class="size-6 aspect-square" />
 					</button>
@@ -22,8 +22,11 @@
 			</div>
 			<AboutCard />
 		</div>
+		<FormModal v-model="isOpenModal" @close="isOpenModal = false" />
 	</section>
 </template>
 <script setup>
 import AboutCard from '~/components/sections/about/AboutCard.vue'
+import FormModal from '~/components/sections/form/FormModal.vue'
+const isOpenModal = ref(false)
 </script>

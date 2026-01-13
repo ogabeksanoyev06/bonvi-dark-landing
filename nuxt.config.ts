@@ -29,9 +29,21 @@ export default defineNuxtConfig({
 
 	i18n: {
 		locales: [
-			{ code: 'ru', iso: 'ru-RU', file: 'ru.json' },
-			{ code: 'uz', iso: 'uz', file: 'uz.json' },
-			{ code: 'en', iso: 'en', file: 'en.json' },
+			{
+				code: 'en',
+				iso: 'en-US',
+				file: 'en.json'
+			},
+			{
+				code: 'ru',
+				iso: 'ru-RU',
+				file: 'ru.json'
+			},
+			{
+				code: 'uz',
+				iso: 'uz-UZ',
+				file: 'uz.json'
+			},
 			{ code: 'zh', iso: 'zh-CN', file: 'zh.json' }
 		],
 		// strategy: 'prefix_except_default',

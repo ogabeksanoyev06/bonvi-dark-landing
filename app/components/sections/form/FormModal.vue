@@ -18,7 +18,7 @@
 							v-model="formData.name"
 							type="text"
 							placeholder="Ismingizni kiriting"
-							class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-dark focus:bg-black/50 transition-300"
+							class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-orange transition-300"
 							required
 						/>
 					</div>
@@ -40,7 +40,7 @@
 							<input
 								v-model="formData.phone"
 								type="tel"
-								class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl pl-[84px] px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-dark focus:bg-black/50 transition-300"
+								class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl pl-[84px] px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-orange transition-300"
 								required
 								@input="handlePhoneInput"
 							/>
@@ -52,7 +52,7 @@
 							v-model="formData.email"
 							type="email"
 							placeholder="E-mail manzilingizni kiriting"
-							class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-dark focus:bg-black/50 transition-300"
+							class="text-base w-full h-11 flex items-center bg-[#2A2A2A] border border-transparent rounded-2xl px-3 placeholder-[#676767] placeholder:text-base outline-none focus:outline-none focus:border-orange transition-300"
 							required
 						/>
 					</div>
@@ -105,12 +105,12 @@ const handleSubmit = async () => {
 	}
 	try {
 		const payload = {
-			name: formData.value.name.trim(),
-			email: formData.value.email.trim(),
-			phone: formattedPhone.value
+			full_name: formData.value.name.trim(),
+			phone_number: formattedPhone.value,
+			email: formData.value.email.trim()
 		}
-		console.log('Submitting:', payload)
-
+		console.log(payload)
+		await useApi().$post('contacts/', payload)
 		formData.value = {
 			name: '',
 			email: '',

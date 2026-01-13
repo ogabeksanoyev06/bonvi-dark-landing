@@ -21,7 +21,6 @@
 				<LanguageSwitcher />
 				<button
 					class="hidden bg-orange h-12 lg:flex items-center justify-center gap-2 font-semibold text-sm leading-140 font-adero-trial px-4 py-3 rounded-full bg-[linear-gradient(180deg,_#FF834B_0%,_#FF4E13_100%)] shadow-[0_284px_80px_0_rgba(255,78,19,0.01),0_182px_73px_0_rgba(255,78,19,0.12),0_102px_61px_0_rgba(255,78,19,0.40),0_45px_45px_0_rgba(255,78,19,0.88),0_11px_25px_0_rgba(255,78,19,0.79)] transition-300 active:scale-95"
-					@click="isOpenModal = true"
 				>
 					{{ $t('contact_us') }}
 					<NuxtImg src="/images/call.svg" alt="arrow" class="size-6 flex-shrink-0" />
@@ -61,7 +60,7 @@
 		>
 			<!-- Mobile menu -->
 			<Teleport to="body">
-				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/95 backdrop-blur-sm z-50 block lg:hidden">
+				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/50 backdrop-blur-sm z-50 block lg:hidden">
 					<div class="flex flex-col gap-6 h-full py-8 overflow-y-scroll">
 						<div class="flex items-center justify-between">
 							<NuxtLinkLocale to="/" class="flex-shrink-0">
@@ -76,31 +75,27 @@
 								v-for="item in navigationLinks"
 								:key="item.id"
 								:to="{ path: '/', hash: `#${item.id}` }"
-								class="text-white bg-dark w-full py-3 px-4 rounded-xl text-lg font-semibold hover:text-orange transition-all duration-300"
+								class="text-white bg-black w-full py-3 px-4 rounded-xl text-lg font-semibold hover:text-orange transition-all duration-300"
 							>
 								{{ $t(item.label) }}
 							</NuxtLinkLocale>
 						</nav>
-						<div class="flex flex-col gap-5 mta">
+						<div class="flex flex-col gap-5 mt-auto">
 							<button class="bg-orange px-6 py-3 rounded-full font-semibold text-white shadow-lg active:scale-95 transition-300" @click="isOpen = false">Bog’lanish</button>
 						</div>
 					</div>
 				</div>
 			</Teleport>
 		</Transition>
-		<FormModal v-model="isOpenModal" @close="isOpenModal = false" />
 	</header>
 </template>
 
 <script setup>
-import FormModal from '~/components/sections/form/FormModal.vue'
-
 const route = useRoute()
 const { t } = useI18n()
 
 const isSticky = ref(false)
 const isOpen = ref(false)
-const isOpenModal = ref(false)
 
 const navigationLinks = computed(() => [
 	{ id: 'products', label: t('products') },

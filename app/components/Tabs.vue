@@ -2,7 +2,7 @@
 	<div class="w-full">
 		<div class="relative grid gap-1 bg-black/60 p-0.5 rounded-full overflow-x-auto scrollbar-hide" :style="{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }">
 			<div
-				class="absolute top-0.5 bottom-0.5 bg-black rounded-full shadow-sm transition-all duration-300 ease-in-out"
+				class="absolute top-0.5 bottom-0.5 bg-dark-1 rounded-full shadow-sm transition-all duration-300 ease-in-out"
 				:style="{
 					width: `calc(${100 / tabs.length}% - 4px)`,
 					left: `calc(${activeTab * (100 / tabs.length)}% + 2px)`

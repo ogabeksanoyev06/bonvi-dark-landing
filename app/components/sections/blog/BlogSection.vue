@@ -11,8 +11,8 @@
 				</div>
 				<div v-else class="w-full sm:max-w-[800px]">
 					<Swiper v-bind="settings" class="!overflow-visible !w-full">
-						<SwiperSlide v-for="key in 5" :key="key">
-							<BlogCard title="Qaynoq&#10;chegirma" description="Qariyalar uchun mapet" :price="1222000" :old-price="2000000" />
+						<SwiperSlide v-for="item in blogs" :key="item.id">
+							<BlogCard :item="item" />
 						</SwiperSlide>
 					</Swiper>
 				</div>
@@ -43,6 +43,23 @@ const settings = {
 	}
 }
 const loading = ref(false)
+const blogs = ref([])
+
+const fetchBlogs = async () => {
+	try {
+		loading.value = true
+		const response = await useApi().$get('cta/')
+		blogs.value = response?.results || []
+	} catch (err) {
+		console.error('Failed to fetch blogs:', err)
+	} finally {
+		loading.value = false
+	}
+}
+
+onMounted(() => {
+	fetchBlogs()
+})
 </script>
 
 <style scoped></style>

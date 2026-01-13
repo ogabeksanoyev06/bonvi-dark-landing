@@ -9,7 +9,7 @@
 				Biz sizga yuqori malakaga ega ustalarni tavsiya qilamiz. Xa noto’g’ri o’qimadingiz, biz sizga faqat qulaylikni tilaymiz.
 			</p>
 		</div>
-		<NuxtImg src="/images/benefits-service-product.webp" alt="Service card" class="mx-auto w-[374px] aspect-[187/234] object-contain" />
+		<NuxtImg src="/images/benefits-service-product.webp" alt="Service card" class="mx-auto w-[374px] aspect-[187/234] object-contain mt-10" />
 		<NuxtImg src="/images/benefits-service-bg.webp" alt="overlay" class="absolute w-full left-0 -bottom-4 z-0" />
 	</div>
 </template>
