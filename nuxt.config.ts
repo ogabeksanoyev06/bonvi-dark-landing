@@ -29,10 +29,10 @@ export default defineNuxtConfig({
 
 	i18n: {
 		locales: [
-				{
+			{
 				code: 'en',
 				iso: 'en-US',
-				file: 'en.js'
+				file: 'en.json'
 			},
 			{
 				code: 'ru',
