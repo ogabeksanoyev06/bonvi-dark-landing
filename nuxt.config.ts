@@ -32,7 +32,7 @@ export default defineNuxtConfig({
 			{
 				code: 'en',
 				iso: 'en-US',
-				file: 'en.json'
+				file: 'en.js'
 			},
 			{
 				code: 'ru',
@@ -46,12 +46,13 @@ export default defineNuxtConfig({
 			},
 			{ code: 'zh', iso: 'zh-CN', file: 'zh.json' }
 		],
-		// strategy: 'prefix_except_default',
 		defaultLocale: 'uz',
+		strategy: 'prefix_except_default',
 		detectBrowserLanguage: {
 			useCookie: true,
 			cookieKey: 'locale'
 		},
+		langDir: 'locales',
 		compilation: {
 			strictMessage: false
 		}

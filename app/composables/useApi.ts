@@ -2,7 +2,6 @@ import type { FetchOptions } from 'ofetch'
 
 export const useApi = (apiUrl?: string) => {
 	const baseURL = apiUrl || 'https://admin.bonvi.uz/api/v1/Dark_uz/'
-	const locale = useCookie('locale')
 	const loading = ref(false)
 
 	function $service(options?: FetchOptions) {
@@ -10,8 +9,7 @@ export const useApi = (apiUrl?: string) => {
 			...options,
 			baseURL,
 			headers: {
-				...options?.headers,
-				'Accept-Language': locale.value || 'uz'
+				...options?.headers
 			}
 		})
 	}

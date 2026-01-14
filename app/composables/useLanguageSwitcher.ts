@@ -1,8 +1,7 @@
 import { useI18n } from 'vue-i18n'
 
 export const useLanguageSwitcher = () => {
-	const { locale, setLocale } = useI18n()
-	const cookieLocale = useCookie('i18n_redirected')
+	const { locale, setLocale: changeLocaleI18n } = useI18n()
 
 	const languagesList = [
 		{
@@ -31,11 +30,12 @@ export const useLanguageSwitcher = () => {
 		}
 	]
 
-	const currentLanguage = computed(() => languagesList.find((lang) => lang.code === locale.value))
+	console.log(locale)
 
-	function changeLocale(_locale) {
-		cookieLocale.value = _locale
-		setLocale(_locale)
+	const currentLanguage = computed(() => languagesList.find((lang) => lang.code === locale.value))
+	async function changeLocale(_locale: string) {
+		await changeLocaleI18n(_locale as 'en' | 'ru' | 'uz' | 'zh')
+		window.location.reload()
 	}
 
 	return { currentLanguage, languagesList, changeLocale }

@@ -68,10 +68,13 @@ const fetchCategories = async () => {
 	try {
 		categoriesLoading.value = true
 		const response = await useApi().$get('categories/')
-		categories.value = response?.results || []
-		if (categories.value.length) {
-			activeCategory.value = categories.value[0].id
+		const list = response?.results || []
+		const allCategory = {
+			id: 'all',
+			name: 'All'
 		}
+		categories.value = [allCategory, ...list]
+		activeCategory.value = allCategory.id
 	} catch (err) {
 		console.error('Failed to fetch categories:', err)
 	} finally {
@@ -83,7 +86,10 @@ const fetchProducts = async (category) => {
 	try {
 		productsLoading.value = true
 		const response = await useApi().$get('products/', {
-			params: { category }
+			params: {
+				page_size: 8,
+				...(category && category !== 'all' && { category })
+			}
 		})
 		products.value = response?.results || []
 	} catch (err) {
