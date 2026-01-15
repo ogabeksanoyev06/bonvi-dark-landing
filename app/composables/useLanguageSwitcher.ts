@@ -35,7 +35,7 @@ export const useLanguageSwitcher = () => {
 	const currentLanguage = computed(() => languagesList.find((lang) => lang.code === locale.value))
 	async function changeLocale(_locale: string) {
 		await changeLocaleI18n(_locale as 'en' | 'ru' | 'uz' | 'zh')
-		window.location.reload()
+		// window.location.reload()
 	}
 
 	return { currentLanguage, languagesList, changeLocale }

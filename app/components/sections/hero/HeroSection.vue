@@ -5,14 +5,17 @@
 			<section class="flex items-center justify-between flex-col-reverse lg:flex-row gap-2">
 				<div class="flex flex-col justify-center items-start px-4 md:pl-16 max-w-[650px]">
 					<div class="relative z-1 w-full">
-						<h1 class="text-xl md:text-5xl lg:text-[44px] font-semibold !leading-140 font-adero-trial">{{ $t('hero_title') }}</h1>
-						<NuxtImg src="/images/divider.webp" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 z-[-1] w-full" />
+						<h1 class="text-xl md:text-5xl lg:text-[44px] font-bold !leading-140 font-adero-trial">{{ $t('hero_title') }}</h1>
+						<NuxtImg src="/images/Divider.webp" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 z-[-1] w-full" />
 					</div>
 					<p class="text-sm md:text-xl lg:text-2xl mt-2 mb-8">{{ $t('hero_description') }}</p>
 					<div class="flex w-full flex-col md:flex-row gap-4">
-						<NuxtLinkLocale :to="{ path: '/', hash: '#products' }" class="w-full md:w-fit flex items-center justify-center gap-2 bg-orange px-4 py-3 rounded-full shadow-button transition-300 active:scale-95">
+						<NuxtLinkLocale
+							:to="{ path: '/', hash: '#products' }"
+							class="w-full md:w-fit flex items-center justify-center gap-2 bg-orange px-4 py-3 rounded-full shadow-button transition-300 active:scale-95"
+						>
 							<span class="font-semibold font-adero-trial">{{ $t('products') }}</span>
-							<NuxtImg src="/images/hero-product-btn-icon.svg" alt="arrow" class="size-6 flex-shrink-0" />
+							<NuxtImg src="/images/hero-btn-icon.svg" alt="arrow" class="size-6 flex-shrink-0" />
 						</NuxtLinkLocale>
 						<NuxtLinkLocale
 							:to="{ path: '/', hash: '#why' }"
