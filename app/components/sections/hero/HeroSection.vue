@@ -27,7 +27,7 @@
 					</div>
 				</div>
 				<div class="max-w-[300px] md:max-w-[450px] lg:max-w-[600px] w-full aspect-square">
-					<NuxtImg src="/images/hero-dark-logo.webp" alt="hero image" class="w-full h-full object-contain" />
+					<NuxtImg priority src="/images/hero-dark-logo.webp" alt="hero image" class="w-full h-full object-contain" />
 				</div>
 			</section>
 			<NuxtImg src="/images/hero-bg.webp" alt="dots" class="absolute w-full h-full top-0 left-0 z-[-1]" />
