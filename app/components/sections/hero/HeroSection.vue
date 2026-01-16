@@ -5,10 +5,10 @@
 			<section class="flex items-center justify-between flex-col-reverse lg:flex-row gap-2">
 				<div class="flex flex-col justify-center items-start px-4 md:pl-16 max-w-[650px]">
 					<div class="relative z-1 w-full">
-						<h1 class="text-xl md:text-5xl lg:text-[44px] font-bold !leading-140 font-adero-trial">{{ $t('hero_title') }}</h1>
+						<h1 class="text-xl md:text-5xl lg:text-[44px] font-bold !leading-140 font-adero-trial">{{ $t('hook_body') }}</h1>
 						<NuxtImg src="/images/Divider.webp" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 z-[-1] w-full" />
 					</div>
-					<p class="text-sm md:text-xl lg:text-2xl mt-2 mb-8">{{ $t('hero_description') }}</p>
+					<p class="text-sm md:text-xl lg:text-2xl mt-2 mb-8">{{ $t('hook_title') }}</p>
 					<div class="flex w-full flex-col md:flex-row gap-4">
 						<NuxtLinkLocale
 							:to="{ path: '/', hash: '#products' }"

@@ -8,9 +8,9 @@
 			<h3
 				class="text-xl font-extrabold leading-140 font-adero-trial bg-[linear-gradient(90deg,#FFC288_13.92%,#FF541A_41.27%,#FFC288_66.7%,#FF541A_83.52%)] bg-clip-text text-transparent"
 			>
-				Rasmiy kafolat
+				{{ $t('support') }}
 			</h3>
-			<p class="text-xs leading-140 text-white">Kafolatlangan mahsulot ishonch belgisidir</p>
+			<p class="text-xs leading-140 text-white">{{ $t('support_description') }}</p>
 		</div>
 	</div>
 </template>

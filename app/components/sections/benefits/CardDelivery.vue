@@ -5,8 +5,8 @@
 	>
 		<NuxtImg src="/images/card-delivery-icon.webp" alt="image" class="mx-auto w-[202px] -mb-12 object-contain aspect-square" />
 		<div class="grid">
-			<h3 class="text-xl !leading-140 font-extrabold font-adero-trial">Yetkazib berish</h3>
-			<p class="text-sm !leading-140">Birgina qo’ngiroq orqali siz orzuyingizdagi mahsulotga ega bo’lasiz.</p>
+			<h3 class="text-xl !leading-140 font-extrabold font-adero-trial">{{ $t('delivery') }}</h3>
+			<p class="text-sm !leading-140">{{ $t('delivery_description') }}</p>
 		</div>
 	</div>
 </template>

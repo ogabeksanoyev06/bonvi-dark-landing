@@ -45,8 +45,8 @@
 		<div v-if="!productsLoading && products.length === 0" class="flex flex-col items-center justify-center text-center w-full mx-auto py-10">
 			<NuxtImg src="/images/empty.png" alt="no products" class="mx-auto mb-4" />
 			<div class="flex flex-col gap-1">
-				<h3 class="text-2xl lg:text-[28px] !leading-130 font-bold">{{ $t('empty_title') }}</h3>
-				<p class="text-xs leading-130">{{ $t('empty_description') }}</p>
+				<h3 class="text-2xl lg:text-[28px] !leading-130 font-bold">{{ $t('no_products_title') }}</h3>
+				<p class="text-xs leading-130">{{ $t('delivery_description') }}</p>
 			</div>
 		</div>
 	</section>
@@ -55,6 +55,8 @@
 <script setup>
 import ProductCard from './ProductCard.vue'
 import ProductLoading from './ProductLoading.vue'
+
+const { t } = useI18n()
 
 const categoriesLoading = ref(false)
 const productsLoading = ref(false)

@@ -19,12 +19,13 @@
 			</div>
 			<div class="flex items-center gap-3">
 				<LanguageSwitcher />
-				<button
+				<a
+					:href="`tel:${$t('contact_phone')}`"
 					class="hidden bg-orange h-12 lg:flex items-center justify-center gap-2 font-semibold text-sm leading-140 font-adero-trial px-4 py-3 rounded-full bg-[linear-gradient(180deg,_#FF834B_0%,_#FF4E13_100%)] shadow-[0_284px_80px_0_rgba(255,78,19,0.01),0_182px_73px_0_rgba(255,78,19,0.12),0_102px_61px_0_rgba(255,78,19,0.40),0_45px_45px_0_rgba(255,78,19,0.88),0_11px_25px_0_rgba(255,78,19,0.79)] transition-300 active:scale-95"
 				>
-					{{ $t('contact_us') }}
+					{{ $t('contact') }}
 					<NuxtImg src="/images/call.svg" alt="arrow" class="size-6 flex-shrink-0" />
-				</button>
+				</a>
 				<!-- Mobile menu toggle -->
 				<button
 					class="lg:hidden flex items-center justify-center p-2 rounded-[48px] bg-dark-1/50 hover:bg-dark-1/70 transition-300 active:scale-95"
@@ -99,8 +100,8 @@ const isOpen = ref(false)
 
 const navigationLinks = computed(() => [
 	{ id: 'products', label: t('products') },
-	{ id: 'benefits', label: t('benefits') },
-	{ id: 'why', label: t('why_dark') },
+	{ id: 'benefits', label: t('advantages') },
+	{ id: 'why', label: t('why_bonvi') },
 	{ id: 'faq', label: t('faq') }
 ])
 

@@ -1,6 +1,6 @@
 <template>
 	<div class="relative border border-white/10 rounded-[24px] sm:rounded-[32px] lg:rounded-[48px] overflow-hidden px-4 py-8 md:p-8 lg:p-16 z-1">
-		<h3 class="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-black text-white font-adero-trial">{{ $t('why_dark') }}</h3>
+		<h3 class="text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] font-black text-white font-adero-trial">{{ $t('why_bonvi') }}</h3>
 		<!-- Benefits Cards -->
 		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 relative z-1 mt-5 sm:mt-8 lg:mt-12">
 			<div
@@ -26,28 +26,28 @@
 </template>
 
 <script setup>
-const benefits = [
+const benefits = computed(() => [
 	{
 		img: '/images/why-assortment.svg',
-		title: 'why_text_1',
-		description: 'why_description_1'
+		title: 'wide_assortiment',
+		description: 'wide_assortiment_description'
 	},
 	{
 		img: '/images/why-product.svg',
-		title: 'why_text_2',
-		description: 'why_description_2'
+		title: 'high_quality_product',
+		description: 'high_quality_product_description'
 	},
 	{
 		img: '/images/why-wallet.svg',
-		title: 'why_text_3',
-		description: 'why_description_3'
+		title: 'support',
+		description: 'support_description'
 	},
 	{
 		img: '/images/why-service.svg',
-		title: 'why_text_4',
-		description: 'why_description_4'
+		title: 'why_quality_service',
+		description: 'why_quality_service_description'
 	}
-]
+])
 </script>
 
 <style scoped>

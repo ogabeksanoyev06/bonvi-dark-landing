@@ -37,14 +37,14 @@ export default defineNuxtConfig({
 			{
 				code: 'ru',
 				iso: 'ru-RU',
-				file: 'ru.json'
+				file: 'ru.js'
 			},
 			{
 				code: 'uz',
 				iso: 'uz-UZ',
-				file: 'uz.json'
+				file: 'uz.js'
 			},
-			{ code: 'zh', iso: 'zh-CN', file: 'zh.json' }
+			{ code: 'zh', iso: 'zh-CN', file: 'zh.js' }
 		],
 		defaultLocale: 'uz',
 		strategy: 'prefix_except_default',

@@ -1,3 +1,5 @@
+import { useApi } from '~/composables/useApi'
+
 const EMAIL_REGEX = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 
 function escapeEmails(value) {
@@ -17,7 +19,7 @@ function escapeEmails(value) {
 }
 
 export default async () => {
-	const res = await useApi().$get('translations/?page_size=100', {
+	const res = await useApi().$get('translations/', {
 		headers: {
 			'Accept-Language': 'en',
 			'Content-Type': 'application/json',

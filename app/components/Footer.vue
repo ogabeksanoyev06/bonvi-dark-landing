@@ -13,7 +13,7 @@
 					</NuxtLinkLocale>
 					<div class="flex space-x-2.5">
 						<a
-							href="https://instagram.com/USERNAME"
+							:href="$t('social_instagram')"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="size-8 flex items-center justify-center p-[5px] rounded-full bg-gradient-to-b from-[#FF834B] to-[#FF4E13] hover:scale-110 transition-300"
@@ -22,7 +22,7 @@
 						</a>
 
 						<a
-							href="https://t.me/USERNAME"
+							:href="$t('social_telegram')"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="size-8 flex items-center justify-center p-[5px] rounded-full bg-gradient-to-b from-[#FF834B] to-[#FF4E13] hover:scale-110 transition-300"
@@ -31,7 +31,7 @@
 						</a>
 
 						<a
-							href="https://facebook.com/USERNAME"
+							:href="$t('social_facebook')"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="size-8 flex items-center justify-center p-[5px] rounded-full bg-gradient-to-b from-[#FF834B] to-[#FF4E13] hover:scale-110 transition-300"
@@ -40,7 +40,7 @@
 						</a>
 
 						<a
-							href="https://x.com/USERNAME"
+							:href="$t('social_x')"
 							target="_blank"
 							rel="noopener noreferrer"
 							class="size-8 flex items-center justify-center p-[5px] rounded-full bg-gradient-to-b from-[#FF834B] to-[#FF4E13] hover:scale-110 transition-300"
@@ -59,11 +59,11 @@
 					<ul class="flex items-center justify-between">
 						<li class="flex items-center gap-x-2">
 							<NuxtImg class="size-6" src="images/mail-icon.svg" alt="mail icon" />
-							<a :href="`mailto:${'bunvi@gmail.com'}`" class="hover:text-blue transition-300 text-lg font-medium"> bunvi@gmail.com </a>
+							<a :href="`mailto:${$t('contact_email')}`" class="hover:text-blue transition-300 text-lg font-medium"> bunvi@gmail.com </a>
 						</li>
 						<li class="flex items-center gap-x-2">
 							<NuxtImg class="size-6" src="images/phone-icon.svg" alt="mail icon" />
-							<a :href="`tel:${'+998 97 991-62-20'}`" class="hover:text-blue transition-300 text-lg font-medium"> +998 97 991-62-20 </a>
+							<a :href="`tel:${$t('contact_phone')}`" class="hover:text-blue transition-300 text-lg font-medium"> +998 97 991-62-20 </a>
 						</li>
 					</ul>
 				</div>
@@ -182,9 +182,9 @@
 				<div class="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
 					<div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 lg:space-x-6 text-center md:text-left">
 						<NuxtLinkLocale to="/static/privacy-policy" class="text-sm md:text-base !leading-140 transition-300 hover:text-blue"> {{ $t('privacy_policy') }} </NuxtLinkLocale>
-						<NuxtLinkLocale to="/static/cookie-policy" class="text-sm md:text-base !leading-140 transition-300 hover:text-blue"> {{ $t('terms_conditions') }} </NuxtLinkLocale>
+						<NuxtLinkLocale to="/static/cookie-policy" class="text-sm md:text-base !leading-140 transition-300 hover:text-blue"> {{ $t('term_conditions') }} </NuxtLinkLocale>
 					</div>
-					<p class="text-sm !leading-140 font-medium">{{ $t('developed_by') }}</p>
+					<p class="text-sm !leading-140 font-medium">{{ $t('developed_by_birlik') }}</p>
 					<p class="text-sm md:text-base !leading-140">{{ $t('copyright', { year: new Date().getFullYear() }) }}</p>
 				</div>
 			</div>
@@ -197,8 +197,8 @@ const { t } = useI18n()
 
 const navigationLinks = computed(() => [
 	{ id: 'products', label: t('products') },
-	{ id: 'benefits', label: t('benefits') },
-	{ id: 'why', label: t('why_dark') },
+	{ id: 'benefits', label: t('advantages') },
+	{ id: 'why', label: t('why_bonvi') },
 	{ id: 'faq', label: t('faq') }
 ])
 </script>
