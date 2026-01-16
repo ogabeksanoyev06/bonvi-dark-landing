@@ -1,21 +1,24 @@
 import { useApi } from '~/composables/useApi'
 
-const EMAIL_REGEX = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
-
-function escapeEmails(value) {
-	if (typeof value === 'string') {
-		return EMAIL_REGEX.test(value) ? value.replace(/@/g, "{'@'}") : value
+function escapeEmailAddresses(obj) {
+	if (typeof obj === 'string') {
+		// If it looks like an email address (contains @ and .), escape the @
+		if (obj.includes('@') && obj.includes('.')) {
+			return obj.replace(/@/g, "{'@'}")
+		}
+		return obj
 	}
-
-	if (Array.isArray(value)) {
-		return value.map(escapeEmails)
+	if (Array.isArray(obj)) {
+		return obj.map(escapeEmailAddresses)
 	}
-
-	if (value && typeof value === 'object') {
-		return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, escapeEmails(v)]))
+	if (obj && typeof obj === 'object') {
+		const result = {}
+		for (const key in obj) {
+			result[key] = escapeEmailAddresses(obj[key])
+		}
+		return result
 	}
-
-	return value
+	return obj
 }
 
 export default async () => {
@@ -27,5 +30,5 @@ export default async () => {
 		}
 	})
 
-	return escapeEmails(res)
+	return escapeEmailAddresses(res)
 }
