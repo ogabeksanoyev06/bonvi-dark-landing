@@ -56,7 +56,7 @@
 import ProductCard from './ProductCard.vue'
 import ProductLoading from './ProductLoading.vue'
 
-const { t } = useI18n()
+// const { t } = useI18n()
 
 const categoriesLoading = ref(false)
 const productsLoading = ref(false)
