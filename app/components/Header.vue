@@ -61,7 +61,7 @@
 		>
 			<!-- Mobile menu -->
 			<Teleport to="body">
-				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/50 backdrop-blur-sm z-50 block lg:hidden">
+				<div v-if="isOpen" class="fixed inset-0 px-4 w-full h-full overflow-hidden bg-black/95 backdrop-blur-sm z-50 block lg:hidden">
 					<div class="flex flex-col gap-6 h-full py-8 overflow-y-scroll">
 						<div class="flex items-center justify-between">
 							<NuxtLinkLocale to="/" class="flex-shrink-0">
@@ -82,7 +82,13 @@
 							</NuxtLinkLocale>
 						</nav>
 						<div class="flex flex-col gap-5 mt-auto">
-							<button class="bg-orange px-6 py-3 rounded-full font-semibold text-white shadow-lg active:scale-95 transition-300" @click="isOpen = false">Bog’lanish</button>
+							<a
+								:href="`tel:${$t('contact_phone')}`"
+								class="bg-orange px-6 py-3 rounded-full font-semibold text-white shadow-lg active:scale-95 transition-300"
+								@click="isOpen = false"
+							>
+								{{ $t('contact') }}
+							</a>
 						</div>
 					</div>
 				</div>

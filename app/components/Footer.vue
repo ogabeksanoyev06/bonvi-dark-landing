@@ -59,11 +59,11 @@
 					<ul class="flex items-center justify-between">
 						<li class="flex items-center gap-x-2">
 							<NuxtImg class="size-6" src="images/mail-icon.svg" alt="mail icon" />
-							<a :href="`mailto:${$t('contact_email')}`" class="hover:text-blue transition-300 text-lg font-medium"> bunvi@gmail.com </a>
+							<a :href="`mailto:${$t('contact_email')}`" class="hover:text-blue transition-300 text-lg font-medium">{{ $t('contact_email') }} </a>
 						</li>
 						<li class="flex items-center gap-x-2">
 							<NuxtImg class="size-6" src="images/phone-icon.svg" alt="mail icon" />
-							<a :href="`tel:${$t('contact_phone')}`" class="hover:text-blue transition-300 text-lg font-medium"> +998 97 991-62-20 </a>
+							<a :href="`tel:${$t('contact_phone')}`" class="hover:text-blue transition-300 text-lg font-medium"> {{ $t('contact_phone') }}</a>
 						</li>
 					</ul>
 				</div>
@@ -152,7 +152,7 @@
 							<NuxtImg class="h-4 w-4 flex-shrink-0" src="images/mail-icon.svg" alt="Email" />
 							<span class="text-sm font-medium text-nowrap">{{ 'info@dark.uz' }}</span>
 						</a>
-						<a :href="`tel:${'+998 97 991-62-20'}`" class="flex items-center justify-center gap-2 p-2 hover:bg-white/30 rounded-lg transition-300 min-h-[40px]">
+						<a :href="`tel:${$t('contact_phone')}`" class="flex items-center justify-center gap-2 p-2 hover:bg-white/30 rounded-lg transition-300 min-h-[40px]">
 							<NuxtImg class="h-4 w-4 flex-shrink-0" src="images/phone-icon.svg" alt="Phone" />
 							<span class="text-sm font-medium text-nowrap">+998 97 991-62-20</span>
 						</a>
