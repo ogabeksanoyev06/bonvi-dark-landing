@@ -1,0 +1,50 @@
+{
+	"copyright": "© Mualliflik huquqi {year} yil — “Dark” platformasi",
+	"products": "Mahsulotlar",
+	"benefits": "Afzalliklar",
+	"why_bonvi": "Nega DARK?",
+	"faq": "FAQ",
+	"contact_us": "Bog'lanish",
+	"privacy_policy": "Maxfiylik siyosati",
+	"terms_conditions": "Foydalanish shartlari",
+	"developed_by": "Kompaniya tomonidan ishlab chiqilgan",
+	"why_dark": "Nega DARK?",
+	"why_text_1": "Katta tanlov",
+	"why_description_1": "Biz sizga istalgan turdagi mahsulotni taqdim qila olamiz",
+	"why_text_2": "Maʼqul narx",
+	"why_description_2": "Bemalol savdolashib olasiz, o’rtacha narhlar faqat bizda",
+	"why_text_3": "Rasmiy kafolat",
+	"why_description_3": "Albatta barcha mashulotlar uchun kafolat",
+	"why_text_4": "Belgilangan sifat",
+	"why_description_4": "100% belgilangan sifatli mahsulotlar to’plam",
+
+	"view_all": "Barchasini ko‘rish",
+	"hero_title": "DARK – qulay, sifatli va hamyonbop!",
+	"hero_description": "Eng sifatli va keng yanlovlik mahsulotlar faqat bizda. Biz bilan bog’lanib kerakli shinaga buyurtma bering.",
+
+	"btn_why_us": "Nega biz",
+	"blog_title": "Qaynoq yangiliklar",
+
+	"empty_title": "Avtoulovlar mavjud emas",
+	"empty_description": "Hozirda biriktirilgan mahsulotlar mavjud emas",
+
+	"about_brand_title": "DARK Oʻzbekistondagi birinchi raqamli brend",
+	"about_brand_description": "2018-yildan beri o‘z faoliyatimizni olib boramiz. 12 ta viloyatda ofislarimiz mavjud bo‘lib, Xitoy, Koreya va Germaniya yuqori texnologiyasi asosida mahsulot ishlab chiqaramiz. Bonvi bu shunchaki milliy brend.",
+	"about_btn_partner": "Hamkor bo‘lish",
+
+	"benefits_title": "Afzalliklarimiz",
+	"faq_title": "Tez-tez beriladigan savollar",
+
+	"map_view": "Map view",
+	"list_of_branches": "List of branches",
+
+	"seo": {
+		"title": "DARK — Sifatli va ishonchli shinalar | Tezkor va hamyonbop",
+		"description": "DARK — yengil avtomobil va yuk mashinalari uchun sifatli shinalar savdosi. Keng tanlov, ishonchli brendlar, tezkor buyurtma va hamyonbop narxlar — barchasi bir joyda.",
+		"keywords": "shina sotib olish, avtomobil shinalari, yuk mashinasi shinalari, sifatli shinalar, arzon shinalar, shina do‘koni, shina savdosi, avtomobil ehtiyot qismlari, tire shop uzbekistan, shinalar narxi",
+		"og_title": "DARK — Sifatli va ishonchli shinalar",
+		"og_description": "DARK bilan avtomobilingiz uchun eng mos va sifatli shinalarni toping. Keng tanlov, tezkor xizmat va qulay buyurtma.",
+		"twitter_title": "DARK — Sifatli va ishonchli shinalar",
+		"twitter_description": "Avtomobilingiz uchun sifatli shinalar. Keng tanlov, tezkor buyurtma va hamyonbop narxlar."
+	}
+}

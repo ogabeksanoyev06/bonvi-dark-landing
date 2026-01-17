@@ -3,9 +3,9 @@
 		<div class="flex flex-col items-start gap-2 max-w-[358px] w-full">
 			<h3 class="text-lg md:text-2xl lg:text-3xl !leading-140 font-extrabold font-adero-trial">
 				<h3>
-					<span class="font-bold text-orange text-[48px]">{{ $t('quality_charger_number') + ' ' }} </span>
-					<span class="text-orange font-adero-trial"> {{ $t('quality_charger_text1') + ' ' }} </span>
-					<span class=""> {{ $t('quality_charger_text2') }} </span>
+					<span class="font-bold text-orange text-[48px]">5 </span>
+					<span class="text-orange font-adero-trial"> qadam </span>
+					<span class=""> va balanslangan mahsulot </span>
 				</h3>
 			</h3>
 			<p class="text-sm md:text-base lg:text-xl !leading-140">
