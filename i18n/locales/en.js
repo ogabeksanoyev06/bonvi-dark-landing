@@ -30,6 +30,5 @@ export default async () => {
 		}
 	})
 
-	const plain = JSON.parse(JSON.stringify(res))
-	return escapeEmailAddresses(plain)
+	return escapeEmailAddresses(res)
 }
